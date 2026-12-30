@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <div class="container-article" role="main">
+    <main class="main moment-main" role="main">
+      <section class="moment-section moment-single" aria-labelledby="moment-heading">
+        <div class="moment-section-heading">
+          <h1 id="moment-heading" class="moment-section-title">动态</h1>
+          <a class="moment-all" href="{{ "moments/" | relURL }}">全部动态 →</a>
+        </div>
+        <div class="moment-stream">{{ partial "moments/entry.html" . }}</div>
+      </section>
+      {{ partial "comments.html" . }}
+    </main>
+    <aside class="sidebar" role="complementary">
+      {{ partial "sidebar.html" . }}
+    </aside>
+  </div>
+{{ end }}

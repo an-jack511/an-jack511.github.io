@@ -1,0 +1,13 @@
+<article class="moment-entry">
+  <div class="moment-meta">
+    {{- if .IsPage }}
+      <a class="moment-date" href="{{ .RelPermalink }}" aria-label="{{ .Date.Format "2006-01-02 15:04" }} 的动态">
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02 15:04" }}</time>
+      </a>
+    {{- end }}
+  </div>
+  {{- with partial "moments/title.html" . }}
+    <h3 class="moment-title">{{ . }}</h3>
+  {{- end }}
+  <div class="moment-content">{{ .Content }}</div>
+</article>

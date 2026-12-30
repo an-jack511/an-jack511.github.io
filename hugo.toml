@@ -86,6 +86,12 @@ googleAnalytics = "Toracking ID"
   url = "/archives/"
   weight = 3
 
+[[menu.main]]
+  name = "动态"
+  identifier = "moments"
+  url = "/moments/"
+  weight = 4
+
 # Footer Menu
 [[menu.footer]]
   name = "About"

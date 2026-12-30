@@ -1,14 +1,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  {{- $pageTitle := .Title }}
+  {{- if and .IsPage (eq .Section "moments") }}
+    {{- $pageTitle = partial "moments/title.html" . }}
+    {{- if not $pageTitle }}{{ $pageTitle = printf "%s 的动态" (.Date.Format "2006-01-02 15:04") }}{{ end }}
+  {{- end }}
   {{- if .IsHome }}
   <title>{{ .Site.Title }}</title>
   <meta property="og:title" content="{{ .Site.Title }}" />
   <meta name="twitter:title" content="{{ .Site.Title | truncate 70 }}" />
   {{- else }}
-  <title>{{ .Title }} - {{ .Site.Title }}</title>
-  <meta property="og:title" content="{{ .Title }} - {{ .Site.Title }}" />
-  <meta name="twitter:title" content="{{ printf "%s - %s" .Title .Site.Title | truncate 70 }}" />
+  <title>{{ $pageTitle }} - {{ .Site.Title }}</title>
+  <meta property="og:title" content="{{ $pageTitle }} - {{ .Site.Title }}" />
+  <meta name="twitter:title" content="{{ printf "%s - %s" $pageTitle .Site.Title | truncate 70 }}" />
   {{- end }}
   {{- with .Description | default .Params.subtitle | default .Summary }}
   <meta name="description" content="{{ . }}">

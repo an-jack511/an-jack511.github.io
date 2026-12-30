@@ -1,0 +1,8 @@
+{{- /* Hugo may derive the title from a file name when the author omitted it. */ -}}
+{{- $title := .Title -}}
+{{- with .File -}}
+  {{- if or (eq $title .BaseFileName) (eq $title (humanize .BaseFileName)) (eq $title (humanize .ContentBaseName)) -}}
+    {{- $title = "" -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}

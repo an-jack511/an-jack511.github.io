@@ -1,0 +1,16 @@
+{{- $moments := (where .Site.RegularPages "Section" "moments").ByDate.Reverse -}}
+<section class="moment-section moment-home" aria-labelledby="latest-moments">
+  <div class="moment-section-heading">
+    <h2 id="latest-moments" class="moment-section-title">动态</h2>
+    <a class="moment-all" href="{{ "moments/" | relURL }}">全部动态 →</a>
+  </div>
+  {{- if $moments }}
+    <div class="moment-stream">
+      {{- range first 3 $moments }}
+        {{ partial "moments/entry.html" . }}
+      {{- end }}
+    </div>
+  {{- else }}
+    <p class="moment-empty">暂无动态。</p>
+  {{- end }}
+</section>

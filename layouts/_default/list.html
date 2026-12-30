@@ -11,8 +11,16 @@
 
   <div class="container-article" role="main">
     <main class="main" role="main">
+      {{- if .IsHome }}
+        {{- partial "moments/home.html" . }}
+        <h2 class="moment-section-title moment-articles-title">文章</h2>
+      {{- end }}
       <section class="list {{ .Kind }}-list">
-        {{- $paginator := .Paginator }}
+        {{- $pages := .Pages }}
+        {{- if .IsHome }}
+          {{- $pages = where .Site.RegularPages "Section" "posts" }}
+        {{- end }}
+        {{- $paginator := .Paginate $pages }}
         {{- range $paginator.Pages }}
         <article class="article">
           <a href="{{ .Permalink | relURL }}" class="article-titles">

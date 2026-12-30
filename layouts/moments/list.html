@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <div class="container-article" role="main">
+    <main class="main moment-main" role="main">
+      <section class="moment-section moment-archive" aria-labelledby="moments-heading">
+        <div class="moment-section-heading">
+          <h1 id="moments-heading" class="moment-section-title">{{ .Title }}</h1>
+          <a class="moment-all" href="{{ "/" | relURL }}">返回首页 →</a>
+        </div>
+        {{- $pages := .RegularPagesRecursive.ByDate.Reverse }}
+        {{- if $pages }}
+          {{- $paginator := .Paginate $pages 20 }}
+          <div class="moment-stream">
+            {{- range $paginator.Pages }}
+              {{ partial "moments/entry.html" . }}
+            {{- end }}
+          </div>
+          {{ template "_internal/pagination.html" . }}
+        {{- else }}
+          <p class="moment-empty">暂无动态。</p>
+        {{- end }}
+      </section>
+    </main>
+    <aside class="sidebar" role="complementary">
+      {{ partial "sidebar.html" . }}
+    </aside>
+  </div>
+{{ end }}

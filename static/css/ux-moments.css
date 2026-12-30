@@ -1,0 +1,126 @@
+/* 动态：沿用站点的排版、主题变量和朴素文章风格。 */
+.moment-main { width: 100%; }
+.moment-section {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0 0 2rem;
+}
+.moment-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: .2rem;
+}
+.moment-section .moment-section-title,
+.moment-articles-title {
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+.moment-all,
+.moment-date {
+  color: var(--ux-muted) !important;
+  font-size: .85rem;
+}
+.moment-all {
+  white-space: nowrap;
+}
+.moment-all:hover,
+.moment-date:hover {
+  color: var(--link) !important;
+  text-decoration: underline !important;
+}
+.moment-stream {
+  position: relative;
+  margin: 0;
+  padding: .2rem 0 0 1rem;
+  border-left: 1px solid var(--border);
+}
+.moment-entry {
+  position: relative;
+  margin: 0;
+  padding: .75rem 0 .85rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.moment-entry:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+.moment-entry::before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  left: calc(-1rem - 4px);
+  top: 1.22rem;
+  background: var(--ux-muted);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.moment-meta {
+  margin: 0 0 .35rem;
+}
+.moment-title {
+  font-size: 1.08rem;
+  margin: 0 0 .35rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.moment-content {
+  color: var(--text);
+  font-size: .95rem;
+  line-height: 1.65;
+}
+.moment-content > :first-child { margin-top: 0; }
+.moment-content > :last-child { margin-bottom: 0; }
+.moment-content p { margin: .45rem 0; }
+.moment-content a { text-decoration: underline; text-underline-offset: .13em; }
+.moment-content img {
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: min(360px, 65vh);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  vertical-align: top;
+  margin: .3rem .35rem .2rem 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.moment-content pre,
+.moment-content table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.moment-empty {
+  color: var(--ux-muted);
+  font-size: .9rem;
+  margin: .8rem 0 0;
+}
+.moment-articles-title {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: .55rem;
+  margin: 0 0 1rem;
+}
+.moment-archive,
+.moment-single {
+  margin-top: .3rem;
+}
+@media (max-width: 600px) {
+  .moment-section {
+    padding: 0 8px;
+    margin-bottom: 1.5rem;
+  }
+  .moment-section .moment-section-title,
+  .moment-articles-title {
+    font-size: 1.2rem;
+  }
+  .moment-articles-title { margin: 0 8px 1rem; }
+  .moment-content img { max-height: min(260px, 55vh); }
+}
