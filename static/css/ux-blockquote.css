@@ -32,6 +32,8 @@ blockquote img,
 }
 
 blockquote p {
+  /* Preserve single Markdown line breaks inside quoted paragraphs. */
+  white-space: pre-line;
   margin: 1.2em;
   margin: 0.6rem 0;
 }

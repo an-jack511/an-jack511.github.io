@@ -10,6 +10,14 @@
       blockquote.innerHTML = '';
       blockquote.appendChild(content);
       blockquote.appendChild(toggle);
+      // Goldmark may emit a formatting newline immediately after an explicit
+      // hard break. With pre-line, suppress that duplicate visual break.
+      content.querySelectorAll('p br').forEach(br => {
+        const next = br.nextSibling;
+        if (next && next.nodeType === Node.TEXT_NODE) {
+          next.nodeValue = next.nodeValue.replace(/^\r?\n/, '');
+        }
+      });
       // 含图片的引用内容不默认折叠，避免“预览不全”的问题
       if (content.querySelector('img')) {
         content.classList.remove('collapsed');
